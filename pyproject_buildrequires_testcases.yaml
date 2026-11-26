@@ -430,6 +430,29 @@ Run dependencies with extra missing in metadata:
   except: ValueError
   result: 1
 
+Run dependencies with multiple extras missing in metadata:
+  installed:
+    setuptools: 50
+    wheel: 1
+    pyyaml: 1
+  include_runtime: true
+  generate_extras: true
+  extras:
+    - zzz-missing,testing,aaa-missing
+    - mmm-missing
+  setup.py: |
+    from setuptools import setup
+    setup(
+        extras_require={
+            'testing': ['dep1'],
+        },
+    )
+  environ:
+    FEDORA: "45"
+  except: ValueError
+  exception_contains: "aaa-missing, mmm-missing, zzz-missing"
+  result: 1
+
 Run dependencies with extra missing in metadata (older releases):
   installed:
     setuptools: 50

@@ -706,7 +706,8 @@ def generate_requires(
         if dependency_groups:
             generate_dependency_groups(dependency_groups, requirements)
         if include_runtime:
-            for extra in requirements.extras:
+            missing_extras = []
+            for extra in sorted(requirements.extras):
                 if extra not in requirements.metadata_extras:
                     if extra in requirements.extras_ok_nonexisting:
                         print_err(
@@ -714,10 +715,13 @@ def generate_requires(
                             f'Available extras: {requirements.metadata_extras}. '
                         )
                     else:
-                        raise ValueError(
-                            f'Extra {extra} does not exist in upstream metadata. '
-                            f'Available extras: {requirements.metadata_extras}.'
-                        )
+                        missing_extras.append(extra)
+            if missing_extras:
+                raise ValueError(
+                    f'Extras do not exist in upstream metadata: '
+                    f'{", ".join(missing_extras)}. '
+                    f'Available extras: {requirements.metadata_extras}.'
+                )
     except EndPass:
         return
     finally:

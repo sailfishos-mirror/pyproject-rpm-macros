@@ -100,6 +100,8 @@ def test_data(case_name, capfd, tmp_path, monkeypatch):
         if 'except' not in case:
             raise
         assert type(e).__name__ == case['except']
+        if 'exception_contains' in case:
+            assert case['exception_contains'] in str(e)
     else:
         assert 0 == case['result']
 

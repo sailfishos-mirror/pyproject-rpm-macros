@@ -187,6 +187,7 @@ export HOSTNAME="rpmbuild"  # to speedup tox in network-less mock, see rhbz#1856
 * Mon Nov 30 2026 Miro Hrončok <miro@hroncok.cz> - 1.24.1-1
 - Memoize the NVRA used in file paths to avoid subpackages with custom VR overriding it
 - When subpackages defined custom Version and/or Release value, the paths could change mid-specfile
+- %%pyproject_buildrequires: When multiple extras are missing from metadata, list them all (sorted)
 
 * Wed Sep 30 2026 Karolina Surma <ksurma@redhat.com> - 1.24.0-1
 - Add %%pyproject_verify_license to assert the spec License: tag matches
