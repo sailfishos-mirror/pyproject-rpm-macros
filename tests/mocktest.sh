@@ -1,4 +1,8 @@
 #!/usr/bin/bash -eux
+
+# Temporary workaround for https://github.com/rpm-software-management/mock/issues/1853
+echo '%_pkgverify_level digest' > /etc/rpm/macros.zzz-pyproject-ci-pkgverify-level
+
 if [ -z "${VERSION_ID-}" ] && [ -z "${ID-}" ]; then
   . /etc/os-release
 fi
@@ -87,5 +91,7 @@ for log in *.log; do
  mv ${log} ${artifacts}/${pkgname}-${log}
 done
 popd
+
+rm -vf /etc/rpm/macros.zzz-pyproject-ci-pkgverify-level
 
 exit $res
