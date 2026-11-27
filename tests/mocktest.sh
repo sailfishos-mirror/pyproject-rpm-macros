@@ -3,6 +3,9 @@
 # Temporary workaround for https://github.com/rpm-software-management/mock/issues/1853
 echo '%_pkgverify_level digest' > /etc/rpm/macros.zzz-pyproject-ci-pkgverify-level
 
+# Temporary workaround before landing https://github.com/rpm-software-management/mock/pull/1857
+sed -i s/RPM-GPG-KEY-CentOS-Official$/RPM-GPG-KEY-CentOS-Official-SHA256/ /etc/mock/templates/centos-stream-9.tpl
+
 if [ -z "${VERSION_ID-}" ] && [ -z "${ID-}" ]; then
   . /etc/os-release
 fi
