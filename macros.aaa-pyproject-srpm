@@ -16,9 +16,17 @@
 #   For the main Python it's empty, for all others it's "-3.X".
 # - We prefix all created files with %%_pyproject_files_prefix to make them unique.
 #   Ideally, we would put them into %%{buildsubdir}, but that value changes during the spec.
-#   The used value is similar to the one used to define the default %%buildroot.
+#   The used value is similar to the one used to define the default %%buildroot on RPM < 4.20.
+#   However, %%version and %%release may change throughout the spec file,
+#   as individual %%packages can rewrite them. In order to have a stable path,
+#   we memoize it on first use. This is not guaranteed to hold the main package values,
+#   but we don't really need those semantics as long as the paths are unique enough and stable.
+#   As of RPM 4.20+ we do not really need unique paths (%%_builddir is isolated),
+#   but we still support older RPM in RHEL 9+10.
+#   For RPM 4.16.x on RHEL 9, we also use %%lua:rpm.define rather than %%global.
+%_pyproject_nvra %{lua:rpm.define(rpm.expand("_pyproject_nvra %{name}-%{version}-%{release}.%{_arch}"))}%{_pyproject_nvra}
 %_pyproject_files_pkgversion %{expr:"%{python3_pkgversion}" != "3" ? "-%{python3_pkgversion}" : ""}
-%_pyproject_files_prefix %{name}-%{version}-%{release}.%{_arch}%{_pyproject_files_pkgversion}
+%_pyproject_files_prefix %{_pyproject_nvra}%{_pyproject_files_pkgversion}
 %_pyproject_dep_overrides %{_builddir}/%{_pyproject_files_prefix}-pyproject-dep-overrides
 
 %pyproject_patch_dependency() %{expand:\\\

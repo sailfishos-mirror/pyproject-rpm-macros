@@ -19,6 +19,7 @@ and the -D option for %%pyproject_save_files/%%pyproject_check_import/%%pyprojec
 
 %package -n python3-double-markdown-it-py
 Summary:        markdown-it-py from double-install test
+Version:        %{markdown_it_py_version}
 
 %description -n python3-double-markdown-it-py
 markdown-it-py subpackage.
@@ -29,6 +30,7 @@ markdown-it-py subpackage.
 
 %package -n python3-double-setuptools-scm
 Summary:        setuptools_scm from double-install test
+Version:        %{setuptools_scm_version}
 
 %description -n python3-double-setuptools-scm
 setuptools_scm subpackage.
