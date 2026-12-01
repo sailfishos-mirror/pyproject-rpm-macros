@@ -1,7 +1,22 @@
 """Shared logic for dependency override parsing and application."""
 
-from packaging.specifiers import Specifier
-from packaging.utils import canonicalize_name
+import sys
+try:
+    from packaging.specifiers import Specifier
+    from packaging.utils import canonicalize_name
+except ImportError as e:
+    # %pyproject_buildrequires:
+    #   If packaging is not installed,
+    #   dependency generation restarts before this script is imported.
+    # %pyproject_install:
+    #   If packaging is not installed,
+    #   pyproject_patch_metadata.py already aborted the build.
+    # %pyproject_patch_dependency:
+    #   If python or pyproject-rpm-macros are not installed,
+    #   this script is not executed at all.
+    #   However, if they are, missing runtime deps should not abort the build.
+    print(f'Import error: {e}, skipping early validation', file=sys.stderr)
+    sys.exit(0)
 
 
 VALID_ACTIONS = ['drop_upper', 'drop_lower', 'set_upper', 'set_lower',
@@ -138,7 +153,6 @@ def apply_overrides_to_specifiers(specifiers, overrides, package_name=None,
 
 
 if __name__ == '__main__':
-    import sys
     override_str = sys.argv[1].removesuffix(':br_only')
     try:
         parse_override_string(override_str)

@@ -18,7 +18,7 @@ Patch:          python-setuptools-%{version}-remove-optional-or-unpackaged-test-
 
 BuildArch:      noarch
 
-BuildRequires:  python3-devel
+BuildRequires:  python3
 BuildRequires:  pyproject-rpm-macros
 BuildRequires:  gcc
 
@@ -30,8 +30,10 @@ BuildRequires:  gcc
 %endif
 
 %description
-This package tests 2 things:
+This package tests multiple things:
 
+ - %%pyproject_patch_dependency used in %%prep with manual BuildRequires
+   for python3 and pyproject-rpm-macros (but not python3-packaging)
  - %%{_pyproject_builddir} does not leak to pytest collection (rhzb#1935212)
  - TODO %%{pyproject_files} has escaped spaces (rhzb#1976363)
 
@@ -50,7 +52,6 @@ Summary:        %{summary}
 %prep
 %autosetup -p1 -n setuptools-%{version}
 
-%if 0%{?rhel} == 9
 # The following test deps are optional and either not desired or not available in Fedora:
 %pyproject_patch_dependency pytest-checkdocs:ignore
 %pyproject_patch_dependency pytest-black:ignore
@@ -62,8 +63,6 @@ Summary:        %{summary}
 # Strip pytest options from the above
 sed -i pytest.ini -e 's/ --flake8//' \
                   -e 's/ --cov//'
-%endif
-
 
 
 %generate_buildrequires
